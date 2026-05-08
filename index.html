@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporte UX/UI — ActuaFast | Actuagency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── Tokens ─────────────────────────────────────────────── */
+    :root {
+      --bg:           #07102a;
+      --surface:      rgba(255,255,255,0.07);
+      --surface-hover:rgba(255,255,255,0.11);
+      --border:       rgba(255,255,255,0.10);
+      --border-glow:  rgba(76,100,217,0.55);
+      --brand:        #4c64d9;
+      --brand-light:  #6b82e8;
+      --text-1:       rgba(255,255,255,0.95);
+      --text-2:       rgba(255,255,255,0.64);
+      --text-3:       rgba(255,255,255,0.38);
+      --success:      #4ade80;
+      --success-bg:   rgba(34,197,94,0.14);
+      --warning:      #fbbf24;
+      --warning-bg:   rgba(251,191,36,0.14);
+      --danger:       #f87171;
+      --danger-bg:    rgba(239,68,68,0.14);
+      --info:         #60a5fa;
+      --info-bg:      rgba(96,165,250,0.14);
+      --radius:       14px;
+      --radius-sm:    8px;
+      --radius-lg:    20px;
+    }
+
+    /* ─── Base ───────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Aurora background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 15% 15%, rgba(76,100,217,.30) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 80%, rgba(76,100,217,.18) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(21,31,71,.60) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Layout ─────────────────────────────────────────────── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ─── Glass card ─────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
+    }
+
+    /* ─── Header ─────────────────────────────────────────────── */
+    .header {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-1);
+      letter-spacing: -0.3px;
+    }
+    .logo-text span { color: var(--brand-light); }
+    .product-badge {
+      background: linear-gradient(135deg, var(--brand), #3a4fb8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .header h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .header h1 span { color: var(--brand-light); }
+    .header-subtitle {
+      font-size: 16px;
+      color: var(--text-2);
+      margin-bottom: 20px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+    .badge-info    { background: var(--info-bg);    color: var(--info);    border-color: rgba(96,165,250,.30); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); border-color: rgba(251,191,36,.30); }
+    .badge-danger  { background: var(--danger-bg);  color: var(--danger);  border-color: rgba(239,68,68,.30);  }
+    .badge-success { background: var(--success-bg); color: var(--success); border-color: rgba(74,222,128,.30); }
+    .badge-neutral { background: rgba(255,255,255,0.07); color: var(--text-2); border-color: var(--border); }
+
+    /* ─── Section ────────────────────────────────────────────── */
+    .section { margin-bottom: 40px; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--brand-light);
+      margin-bottom: 16px;
+    }
+    .section > h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+    .section > .section-desc {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-bottom: 20px;
+    }
+
+    /* ─── Executive Summary ──────────────────────────────────── */
+    .exec-bullets {
+      display: grid;
+      gap: 12px;
+    }
+    .exec-bullet {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .exec-bullet-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .icon-ok      { background: var(--success-bg); }
+    .icon-warn    { background: var(--warning-bg); }
+    .icon-danger  { background: var(--danger-bg); }
+    .icon-info    { background: var(--info-bg); }
+    .exec-bullet-text { font-size: 14px; color: var(--text-2); line-height: 1.5; }
+    .exec-bullet-text strong { color: var(--text-1); display: block; margin-bottom: 2px; }
+
+    /* ─── KPI Grid ───────────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .kpi-card {
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+    .kpi-value {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: var(--text-1);
+      margin-bottom: 6px;
+    }
+    .kpi-value.brand { color: var(--brand-light); }
+    .kpi-value.success { color: var(--success); }
+    .kpi-value.warning { color: var(--warning); }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* ─── Metrics Table ──────────────────────────────────────── */
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .metrics-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .metrics-table td {
+      padding: 13px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: middle;
+    }
+    .metrics-table tr:last-child td { border-bottom: none; }
+    .metrics-table tr:hover td { background: var(--surface-hover); }
+    .metric-name { color: var(--text-1); font-weight: 600; }
+    .metric-value { color: var(--text-1); font-weight: 700; min-width: 70px; }
+    .metric-bar-wrap {
+      width: 120px;
+    }
+    .metric-bar-bg {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    .bar-success { background: var(--success); box-shadow: 0 0 8px rgba(74,222,128,0.5); }
+    .bar-warning { background: var(--warning); box-shadow: 0 0 8px rgba(251,191,36,0.5); }
+    .bar-danger  { background: var(--danger);  box-shadow: 0 0 8px rgba(248,113,113,0.5); }
+    .bar-brand   { background: var(--brand);   box-shadow: 0 0 8px rgba(76,100,217,0.5); }
+
+    /* ─── Popular Pages ──────────────────────────────────────── */
+    .page-list { display: grid; gap: 10px; }
+    .page-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .page-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(76,100,217,0.20);
+      color: var(--brand-light);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .page-info { flex: 1; min-width: 0; }
+    .page-url {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+      font-family: 'Nunito', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .page-note {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+    .page-bar-area { width: 100px; flex-shrink: 0; }
+    .page-bar-bg {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .page-bar-fill { height: 100%; border-radius: 2px; background: var(--brand); }
+    .page-visits {
+      font-size: 11px;
+      color: var(--text-3);
+      text-align: right;
+    }
+
+    /* ─── Page Titles ────────────────────────────────────────── */
+    .title-list { display: grid; gap: 8px; }
+    .title-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .title-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+    .title-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .title-sessions {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    /* ─── AI Architecture section ────────────────────────────── */
+    .arch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .arch-grid { grid-template-columns: 1fr; } }
+    .arch-card { padding: 20px; }
+    .arch-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 12px;
+    }
+    .arch-items { display: grid; gap: 8px; }
+    .arch-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+    .arch-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .dot-danger  { background: var(--danger); }
+    .dot-warning { background: var(--warning); }
+    .dot-info    { background: var(--info); }
+    .dot-success { background: var(--success); }
+
+    /* ─── Tech Profile ───────────────────────────────────────── */
+    .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .tech-card {
+      padding: 20px;
+      text-align: center;
+    }
+    .tech-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .tech-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 6px;
+    }
+    .tech-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+    .tech-note { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+
+    /* ─── Recommendations ────────────────────────────────────── */
+    .reco-list { display: grid; gap: 16px; }
+    .reco-card { padding: 22px 24px; }
+    .reco-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .priority-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+    .p1 { background: var(--danger-bg);  color: var(--danger);  border: 1px solid rgba(239,68,68,.30); }
+    .p2 { background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(251,191,36,.30); }
+    .p3 { background: var(--info-bg);    color: var(--info);    border: 1px solid rgba(96,165,250,.30); }
+    .reco-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+    .reco-desc {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+    .reco-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.07);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .chip-impact { background: rgba(76,100,217,0.15); color: var(--brand-light); border-color: rgba(76,100,217,0.30); }
+    .chip-effort { background: rgba(255,255,255,0.05); color: var(--text-3); border-color: var(--border); }
+
+    /* ─── Next Steps / Timeline ──────────────────────────────── */
+    .timeline { display: grid; gap: 0; position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--brand) 0%, rgba(76,100,217,0.10) 100%);
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 28px 20px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -22px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      flex-shrink: 0;
+    }
+    .tl-dot-p1 { background: var(--danger); }
+    .tl-dot-p2 { background: var(--warning); }
+    .tl-dot-p3 { background: var(--info); }
+    .tl-phase {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+    .tl-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 4px;
+    }
+    .tl-desc { font-size: 13px; color: var(--text-2); }
+    .tl-owner {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-3);
+      border: 1px solid var(--border);
+    }
+
+    /* ─── Disclaimer ─────────────────────────────────────────── */
+    .disclaimer {
+      padding: 18px 20px;
+      background: rgba(251,191,36,0.06);
+      border: 1px solid rgba(251,191,36,0.20);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--warning);
+      line-height: 1.6;
+    }
+    .disclaimer strong { color: var(--warning); }
+
+    /* ─── Divider ────────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 32px 0 0;
+      color: var(--text-3);
+      font-size: 13px;
+    }
+    .footer strong { color: var(--text-2); }
+
+    /* ─── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .container { padding: 0 16px 60px; }
+      .card { padding: 20px 16px; }
+      .kpi-value { font-size: 32px; }
+      .metrics-table th:nth-child(3),
+      .metrics-table td:nth-child(3) { display: none; }
+    }
+
+    /* ─── Print ──────────────────────────────────────────────── */
+    @media print {
+      body { background: #fff; color: #111; }
+      body::before { display: none; }
+      .card {
+        background: #fff;
+        border: 1px solid #ddd;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+      .card::before { display: none; }
+      :root {
+        --text-1: #111;
+        --text-2: #444;
+        --text-3: #888;
+        --surface: #f8f8f8;
+      }
+      .header h1 span, .kpi-value.brand, .section-title, .reco-title { color: #2a3fa0; }
+      .page-bar-fill, .metric-bar-fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .container { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="logo-text">actuaria<span>·</span></span>
+      <span class="product-badge">ActuaFast</span>
+    </div>
+    <h1>Reporte <span>UX/UI</span> — ActuaFast</h1>
+    <p class="header-subtitle">Análisis Microsoft Clarity · Mayo 2025 – Mayo 2026</p>
+    <div class="header-meta">
+      <span class="badge badge-neutral">8 de mayo de 2026</span>
+      <span class="badge badge-warning">Early Stage · Datos de staging</span>
+      <span class="badge badge-info">365 días de cobertura</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════ DISCLAIMER ══════════════════════════ -->
+  <div class="section">
+    <div class="disclaimer">
+      <strong>Nota sobre el dataset:</strong> Este reporte está basado en 4 sesiones de tráfico 100% interno (equipo de desarrollo), registradas en entornos de staging (<code>localhost:3000</code> y <code>act-cicd-stage-prueba.firebaseapp.com</code>). Las métricas reflejan el estado actual del producto en fase de desarrollo, no el comportamiento de usuarios finales. Los hallazgos de arquitectura y UX son válidos y accionables; los datos cuantitativos (tasas, promedios) deben interpretarse como indicadores de equipo, no como benchmarks de producción.
+    </div>
+  </div>
+
+  <!-- ═══════════════════ RESUMEN EJECUTIVO ═══════════════════════ -->
+  <div class="section">
+    <p class="section-title">01 — Resumen ejecutivo</p>
+    <h2>Panorama general</h2>
+    <p class="section-desc">Cuatro hallazgos clave para el equipo de producto en esta etapa temprana.</p>
+
+    <div class="exec-bullets">
+      <div class="exec-bullet">
+        <div class="exec-bullet-icon icon-info">📋</div>
+        <div class="exec-bullet-text">
+          <strong>Fase temprana — datos de equipo interno</strong>
+          ActuaFast registra 4 sesiones y 3 usuarios únicos, todos en staging. El 100% del tráfico es identificado como bot por Clarity (comportamiento esperado en localhost). Los datos son valiosos para validar arquitectura y detectar problemas tempranos, no para medir engagement real.
+        </div>
+      </div>
+      <div class="exec-bullet">
+        <div class="exec-bullet-icon icon-ok">✓</div>
+        <div class="exec-bullet-text">
+          <strong>Sin errores funcionales críticos</strong>
+          0% de rage clicks, 0% de quick back clicks, 0 script errors y 0 error clicks. La aplicación funciona de forma estable en las rutas probadas. El scroll depth del 100% indica que el contenido visible es explorado en su totalidad.
+        </div>
+      </div>
+      <div class="exec-bullet">
+        <div class="exec-bullet-icon icon-warn">!</div>
+        <div class="exec-bullet-text">
+          <strong>Dead clicks detectados en 25% de las sesiones</strong>
+          Se registraron 5 eventos de dead click en 1 página afectada. Elementos que visualmente parecen interactivos no tienen handler asociado. Requiere auditoría específica en el flujo de Actas, donde se concentra la actividad.
+        </div>
+      </div>
+      <div class="exec-bullet">
+        <div class="exec-bullet-icon icon-danger">⚠</div>
+        <div class="exec-bullet-text">
+          <strong>Arquitectura de rutas e información incompleta</strong>
+          Se identificaron rutas duplicadas (<code>/actas</code> vs <code>/actas/listar</code>), dos formatos distintos de título para la misma página de inicio, URLs no semánticas en el flujo de edición y al menos una página sin sufijo de marca. Son bloqueadores para SEO y accesibilidad en producción.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ KPI DASHBOARD ═══════════════════════ -->
+  <div class="section">
+    <p class="section-title">02 — Dashboard de métricas</p>
+    <h2>Indicadores clave</h2>
+    <p class="section-desc">Periodo: mayo 2025 – mayo 2026 · Entorno: staging</p>
+
+    <div class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-label">Sesiones</div>
+        <div class="kpi-value brand">4</div>
+        <div class="kpi-sub">100% tráfico bot (staging)</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Usuarios únicos</div>
+        <div class="kpi-value brand">3</div>
+        <div class="kpi-sub">Equipo de desarrollo</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Scroll Depth</div>
+        <div class="kpi-value success">100%</div>
+        <div class="kpi-sub">Sin excessive scroll</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Active Time</div>
+        <div class="kpi-value warning">38%</div>
+        <div class="kpi-sub">503ms / 1,333ms total</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ ANÁLISIS DE INTERACCIÓN ══════════════════ -->
+  <div class="section">
+    <p class="section-title">03 — Análisis de interacción</p>
+    <h2>Métricas de comportamiento</h2>
+    <p class="section-desc">Señales de fricción y calidad de la experiencia en las sesiones registradas.</p>
+
+    <div class="card">
+      <table class="metrics-table">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Valor</th>
+            <th>Distribución</th>
+            <th>Severidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="metric-name">Dead Clicks</td>
+            <td class="metric-value">25%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-warning" style="width:25%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-warning">Advertencia</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Rage Clicks</td>
+            <td class="metric-value">0%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-success" style="width:0%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-success">OK</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Excessive Scroll</td>
+            <td class="metric-value">0%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-success" style="width:0%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-success">OK</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Quick Back Clicks</td>
+            <td class="metric-value">0%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-success" style="width:0%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-success">OK</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Script Errors</td>
+            <td class="metric-value">0%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-success" style="width:0%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-success">OK</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Error Clicks</td>
+            <td class="metric-value">0%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-success" style="width:0%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-success">OK</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Scroll Depth (promedio)</td>
+            <td class="metric-value">100%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-brand" style="width:100%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-info">Info</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Active Time Ratio</td>
+            <td class="metric-value">38%</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-warning" style="width:38%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-warning">Bajo</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Pages per Session</td>
+            <td class="metric-value">26.4</td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div class="metric-bar-bg"><div class="metric-bar-fill bar-brand" style="width:80%"></div></div>
+              </div>
+            </td>
+            <td><span class="badge badge-info">Alto · Equipo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:12px; font-size:13px; color: var(--text-3); padding: 0 4px;">
+      Dead click detail: 5 eventos · 1 página afectada · concentrados en el flujo de Actas. El Active Time bajo (38%) es esperable en sesiones de revisión técnica donde el foco está en navegación, no en lectura.
+    </div>
+  </div>
+
+  <!-- ═══════════════════ PÁGINAS VISITADAS ════════════════════════ -->
+  <div class="section">
+    <p class="section-title">04 — Flujo de navegación</p>
+    <h2>Páginas más visitadas</h2>
+    <p class="section-desc">Rutas con mayor tráfico en el periodo. Incluye entornos de producción y staging.</p>
+
+    <div class="page-list">
+      <div class="page-item">
+        <div class="page-rank">1</div>
+        <div class="page-info">
+          <div class="page-url">/dashboard</div>
+          <div class="page-note">Hub central · Punto de entrada principal</div>
+        </div>
+        <div class="page-bar-area">
+          <div class="page-bar-bg"><div class="page-bar-fill" style="width:100%"></div></div>
+          <div class="page-visits">4 visitas</div>
+        </div>
+        <span class="badge badge-success">OK</span>
+      </div>
+      <div class="page-item">
+        <div class="page-rank">2</div>
+        <div class="page-info">
+          <div class="page-url">/dashboard/actas</div>
+          <div class="page-note">Módulo de actas · Listado principal</div>
+        </div>
+        <div class="page-bar-area">
+          <div class="page-bar-bg"><div class="page-bar-fill" style="width:75%"></div></div>
+          <div class="page-visits">3 visitas</div>
+        </div>
+        <span class="badge badge-warning">Ver nota</span>
+      </div>
+      <div class="page-item">
+        <div class="page-rank">3</div>
+        <div class="page-info">
+          <div class="page-url">/dashboard/actas/editar/new/new_version/0</div>
+          <div class="page-note">Creacion de acta nueva · URL no semántica</div>
+        </div>
+        <div class="page-bar-area">
+          <div class="page-bar-bg"><div class="page-bar-fill" style="width:75%"></div></div>
+          <div class="page-visits">3 visitas</div>
+        </div>
+        <span class="badge badge-danger">URL issue</span>
+      </div>
+      <div class="page-item">
+        <div class="page-rank">4</div>
+        <div class="page-info">
+          <div class="page-url">/</div>
+          <div class="page-note">Landing / Login</div>
+        </div>
+        <div class="page-bar-area">
+          <div class="page-bar-bg"><div class="page-bar-fill" style="width:75%"></div></div>
+          <div class="page-visits">3 visitas</div>
+        </div>
+        <span class="badge badge-success">OK</span>
+      </div>
+      <div class="page-item">
+        <div class="page-rank">5</div>
+        <div class="page-info">
+          <div class="page-url">/dashboard/actas/listar</div>
+          <div class="page-note">Staging · Ruta duplicada de /actas</div>
+        </div>
+        <div class="page-bar-area">
+          <div class="page-bar-bg"><div class="page-bar-fill" style="width:50%"></div></div>
+          <div class="page-visits">2 visitas</div>
+        </div>
+        <span class="badge badge-danger">Duplicado</span>
+      </div>
+      <div class="page-item">
+        <div class="page-rank">6</div>
+        <div class="page-info">
+          <div class="page-url">/dashboard/actas/editar/KkeC4bkjHlBfOItyDqEp/5/1</div>
+          <div class="page-note">Edición de acta existente · ID expuesto en URL</div>
+        </div>
+        <div class="page-bar-area">
+          <div class="page-bar-bg"><div class="page-bar-fill" style="width:50%"></div></div>
+          <div class="page-visits">2 visitas</div>
+        </div>
+        <span class="badge badge-warning">URL issue</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TÍTULOS DE PÁGINA ════════════════════════ -->
+  <div class="section">
+    <p class="section-title">04b — Títulos de página</p>
+    <h2>Consistencia de <code>&lt;title&gt;</code></h2>
+    <p class="section-desc">Los títulos de página impactan directamente en SEO, accesibilidad y bookmarks.</p>
+
+    <div class="title-list">
+      <div class="title-item">
+        <span class="title-name">ActuaFast - Inicio</span>
+        <div class="title-meta">
+          <span class="title-sessions">3 sesiones</span>
+          <span class="badge badge-warning">Formato A</span>
+        </div>
+      </div>
+      <div class="title-item">
+        <span class="title-name">Inicio | ActuaFast</span>
+        <div class="title-meta">
+          <span class="title-sessions">2 sesiones</span>
+          <span class="badge badge-warning">Formato B · Duplicado</span>
+        </div>
+      </div>
+      <div class="title-item">
+        <span class="title-name">Mis Estudios | ActuaFast</span>
+        <div class="title-meta">
+          <span class="title-sessions">1 sesión</span>
+          <span class="badge badge-success">Formato correcto</span>
+        </div>
+      </div>
+      <div class="title-item">
+        <span class="title-name">Mis Actas | ActuaFast</span>
+        <div class="title-meta">
+          <span class="title-sessions">1 sesión</span>
+          <span class="badge badge-success">Formato correcto</span>
+        </div>
+      </div>
+      <div class="title-item">
+        <span class="title-name">Nueva Acta | ActuaFast</span>
+        <div class="title-meta">
+          <span class="title-sessions">1 sesión</span>
+          <span class="badge badge-success">Formato correcto</span>
+        </div>
+      </div>
+      <div class="title-item">
+        <span class="title-name">Editar estudio actuarial</span>
+        <div class="title-meta">
+          <span class="title-sessions">1 sesión</span>
+          <span class="badge badge-danger">Sin sufijo de marca</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; font-size:13px; color: var(--text-3); padding: 0 4px;">
+      Formato estandar recomendado: <strong style="color:var(--text-2)">Nombre de Sección | ActuaFast</strong> — separador barra vertical, sufijo de marca siempre al final.
+    </div>
+  </div>
+
+  <!-- ════════════ ARQUITECTURA DE INFORMACIÓN ═════════════════════ -->
+  <div class="section">
+    <p class="section-title">05 — Arquitectura de información</p>
+    <h2>Hallazgos de estructura y rutas</h2>
+    <p class="section-desc">Problemas en la IA detectados a partir de las rutas y patrones de navegación.</p>
+
+    <div class="arch-grid">
+      <div class="card arch-card">
+        <div class="arch-card-title">Rutas duplicadas</div>
+        <div class="arch-items">
+          <div class="arch-item">
+            <div class="arch-dot dot-danger"></div>
+            <div><code>/dashboard/actas</code> y <code>/dashboard/actas/listar</code> apuntan al mismo contenido. Genera inconsistencia en navegación y analytics.</div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-dot dot-danger"></div>
+            <div>El mismo dashboard aparece en producción y staging como rutas independientes, duplicando el conteo de visitas.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card arch-card">
+        <div class="arch-card-title">URLs no semánticas</div>
+        <div class="arch-items">
+          <div class="arch-item">
+            <div class="arch-dot dot-warning"></div>
+            <div><code>/editar/new/new_version/0</code> — La ruta de creación debería ser <code>/actas/crear</code> o <code>/actas/nueva</code>.</div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-dot dot-warning"></div>
+            <div><code>/editar/KkeC4bkjHlBfOItyDqEp/5/1</code> — El ID de Firebase y los índices numéricos estan expuestos. Considerar rutas con slug o ID opaco.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card arch-card">
+        <div class="arch-card-title">Módulos detectados</div>
+        <div class="arch-items">
+          <div class="arch-item">
+            <div class="arch-dot dot-info"></div>
+            <div><strong>Dashboard</strong> — Hub central de la aplicación</div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-dot dot-info"></div>
+            <div><strong>Actas</strong> — Módulo principal con listado, creación y edición</div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-dot dot-info"></div>
+            <div><strong>Estudios Actuariales</strong> — Módulo de edición detectado (1 sesión)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card arch-card">
+        <div class="arch-card-title">Puntos fuertes</div>
+        <div class="arch-items">
+          <div class="arch-item">
+            <div class="arch-dot dot-success"></div>
+            <div>Jerarquía de rutas legible: <code>/dashboard/[módulo]/[acción]</code></div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-dot dot-success"></div>
+            <div>4 de 6 títulos de página siguen el formato correcto <code>Nombre | ActuaFast</code></div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-dot dot-success"></div>
+            <div>Profundidad de scroll al 100% indica que el layout no genera frustración visual</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ PERFIL TÉCNICO ═══════════════════════════ -->
+  <div class="section">
+    <p class="section-title">06 — Perfil técnico del usuario</p>
+    <h2>Entorno de uso</h2>
+    <p class="section-desc">Homogéneo al ser tráfico de equipo interno. Útil para priorizar pruebas cruzadas.</p>
+
+    <div class="tech-grid">
+      <div class="card tech-card">
+        <div class="tech-icon">🌐</div>
+        <div class="tech-label">Navegador</div>
+        <div class="tech-value">Chrome</div>
+        <div class="tech-note">100% · Versión moderna</div>
+      </div>
+      <div class="card tech-card">
+        <div class="tech-icon">💻</div>
+        <div class="tech-label">Dispositivo</div>
+        <div class="tech-value">PC / Desktop</div>
+        <div class="tech-note">100% · Sin datos mobile</div>
+      </div>
+      <div class="card tech-card">
+        <div class="tech-icon">🖥</div>
+        <div class="tech-label">Sistema operativo</div>
+        <div class="tech-value">Windows</div>
+        <div class="tech-note">100% de las sesiones</div>
+      </div>
+      <div class="card tech-card">
+        <div class="tech-icon">📍</div>
+        <div class="tech-label">País</div>
+        <div class="tech-value">Ecuador</div>
+        <div class="tech-note">100% · Equipo local</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; font-size:13px; color: var(--text-3); padding: 0 4px;">
+      Prioridad de pruebas adicionales: Safari (macOS/iOS), Firefox, dispositivos Android. El comportamiento en mobile puede diferir significativamente al no existir datos actuales.
+    </div>
+  </div>
+
+  <!-- ═══════════════════ RECOMENDACIONES ═════════════════════════ -->
+  <div class="section">
+    <p class="section-title">07 — Recomendaciones priorizadas</p>
+    <h2>Plan de acción</h2>
+    <p class="section-desc">Ordenadas por impacto y urgencia para el roadmap del producto.</p>
+
+    <div class="reco-list">
+
+      <!-- P1 -->
+      <div class="card reco-card">
+        <div class="reco-header">
+          <span class="priority-badge p1">P1 — Crítico</span>
+          <span class="reco-title">Auditar y resolver dead clicks en el flujo de Actas</span>
+        </div>
+        <p class="reco-desc">
+          Se registraron 5 eventos de dead click en 1 página, concentrados en el módulo de Actas. Estos ocurren cuando el usuario hace click en un elemento que visualmente parece interactivo (botón, icono, texto con cursor pointer) pero no tiene un event handler asociado. Puede causar frustración directa en usuarios reales. Usar las grabaciones de Clarity para identificar la página exacta y el elemento afectado, luego asociar el handler correcto o ajustar la apariencia visual del elemento.
+        </p>
+        <div class="reco-chips">
+          <span class="chip chip-impact">Impacto: Alto</span>
+          <span class="chip chip-effort">Esfuerzo: Bajo</span>
+          <span class="chip">Responsable: Desarrollo</span>
+          <span class="chip">Herramienta: Clarity Recordings</span>
+        </div>
+      </div>
+
+      <div class="card reco-card">
+        <div class="reco-header">
+          <span class="priority-badge p1">P1 — Crítico</span>
+          <span class="reco-title">Estandarizar todos los títulos de página</span>
+        </div>
+        <p class="reco-desc">
+          Existe inconsistencia en el formato del <code>&lt;title&gt;</code>: la página de inicio tiene dos formatos distintos ("ActuaFast - Inicio" y "Inicio | ActuaFast"), y "Editar estudio actuarial" carece del sufijo de marca. El estándar a aplicar es <strong>Nombre de Sección | ActuaFast</strong> en todas las páginas. Esto impacta SEO, bookmarks, pestaña del navegador y lectores de pantalla.
+        </p>
+        <div class="reco-chips">
+          <span class="chip chip-impact">Impacto: Alto</span>
+          <span class="chip chip-effort">Esfuerzo: Muy bajo</span>
+          <span class="chip">Responsable: Desarrollo + UX Writer</span>
+          <span class="chip">Afecta: SEO · Accesibilidad</span>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="card reco-card">
+        <div class="reco-header">
+          <span class="priority-badge p2">P2 — Importante</span>
+          <span class="reco-title">Unificar ruta de listado de actas</span>
+        </div>
+        <p class="reco-desc">
+          Las rutas <code>/dashboard/actas</code> y <code>/dashboard/actas/listar</code> conviven con aparente mismo destino. Mantener ambas fragmenta analytics, complica el mantenimiento y puede causar problemas con links directos o notificaciones. Definir una ruta canónica (<code>/dashboard/actas</code> es la más corta y limpia) y redirigir la otra con un 301.
+        </p>
+        <div class="reco-chips">
+          <span class="chip chip-impact">Impacto: Medio</span>
+          <span class="chip chip-effort">Esfuerzo: Bajo</span>
+          <span class="chip">Responsable: Desarrollo</span>
+          <span class="chip">Afecta: Analytics · Router</span>
+        </div>
+      </div>
+
+      <div class="card reco-card">
+        <div class="reco-header">
+          <span class="priority-badge p2">P2 — Importante</span>
+          <span class="reco-title">Mejorar semántica de URLs en el flujo de edición</span>
+        </div>
+        <p class="reco-desc">
+          La URL <code>/editar/new/new_version/0</code> expone estado interno y no es descriptiva. Propuesta: <code>/actas/nueva</code> para creación. Para edición de actas existentes, <code>/editar/KkeC4bkjHlBfOItyDqEp/5/1</code> expone el ID de documento Firebase y dos índices numéricos sin contexto. Considerar: <code>/actas/:id/editar</code> usando un identificador opaco o slug. Esto mejora usabilidad al compartir links, depuración y futura implementación de deep linking.
+        </p>
+        <div class="reco-chips">
+          <span class="chip chip-impact">Impacto: Medio</span>
+          <span class="chip chip-effort">Esfuerzo: Medio</span>
+          <span class="chip">Responsable: Desarrollo</span>
+          <span class="chip">Afecta: Router · Deep linking</span>
+        </div>
+      </div>
+
+      <div class="card reco-card">
+        <div class="reco-header">
+          <span class="priority-badge p2">P2 — Importante</span>
+          <span class="reco-title">Conectar Clarity al dominio de producción real</span>
+        </div>
+        <p class="reco-desc">
+          Actualmente Clarity solo captura tráfico de staging y localhost. Al lanzar a producción, configurar el script de Clarity en el dominio real es prioritario para obtener datos de usuarios genuinos. Sin este paso, no habrá visibilidad de comportamiento real. Asegurarse de excluir tráfico interno del equipo mediante filtros de IP en la configuración del proyecto en Clarity.
+        </p>
+        <div class="reco-chips">
+          <span class="chip chip-impact">Impacto: Alto · Desbloqueador</span>
+          <span class="chip chip-effort">Esfuerzo: Bajo</span>
+          <span class="chip">Responsable: Desarrollo + QA</span>
+          <span class="chip">Herramienta: Microsoft Clarity</span>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="card reco-card">
+        <div class="reco-header">
+          <span class="priority-badge p3">P3 — Mejora</span>
+          <span class="reco-title">Ampliar cobertura de dispositivos con pruebas mobile</span>
+        </div>
+        <p class="reco-desc">
+          El 100% de las sesiones actuales son en PC con Windows y Chrome. No existe ningún dato de mobile, tablet o Safari. Antes del lanzamiento a usuarios reales, realizar pruebas manuales en iOS (Safari) y Android (Chrome mobile) para identificar problemas de responsive, touch targets y rendimiento en dispositivos de menor potencia.
+        </p>
+        <div class="reco-chips">
+          <span class="chip chip-impact">Impacto: Medio (pre-lanzamiento)</span>
+          <span class="chip chip-effort">Esfuerzo: Medio</span>
+          <span class="chip">Responsable: QA + UX</span>
+          <span class="chip">Browsers: Safari · Firefox · Chrome mobile</span>
+        </div>
+      </div>
+
+      <div class="card reco-card">
+        <div class="reco-header">
+          <span class="priority-badge p3">P3 — Mejora</span>
+          <span class="reco-title">Monitorear engagement time con usuarios reales</span>
+        </div>
+        <p class="reco-desc">
+          El Active Time actual de 38% (503ms / 1,333ms) es bajo, pero es esperable en sesiones de revisión técnica donde el equipo navega sin leer. Una vez conectado Clarity a producción con usuarios reales, monitorear este ratio como señal de profundidad de engagement. Un Active Time bajo en usuarios reales indica contenido poco relevante o UX confusa. Establecer una línea base en los primeros 30 días de producción.
+        </p>
+        <div class="reco-chips">
+          <span class="chip chip-impact">Impacto: Medio · Futuro</span>
+          <span class="chip chip-effort">Esfuerzo: Muy bajo</span>
+          <span class="chip">Responsable: Producto + UX</span>
+          <span class="chip">Acción: Post-lanzamiento</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ PRÓXIMOS PASOS ═══════════════════════════ -->
+  <div class="section">
+    <p class="section-title">08 — Próximos pasos</p>
+    <h2>Plan de ejecución</h2>
+    <p class="section-desc">Acciones concretas ordenadas cronológicamente por sprint.</p>
+
+    <div class="card" style="padding: 28px 32px;">
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot tl-dot-p1"></div>
+          <div class="tl-phase">Sprint actual — P1</div>
+          <div class="tl-title">Revisar grabaciones Clarity y mapear dead clicks</div>
+          <div class="tl-desc">Abrir Microsoft Clarity, filtrar sesiones con "Dead Clicks" y usar las grabaciones para identificar el elemento exacto. Registrar hallazgo en el issue tracker con screenshot.</div>
+          <div class="tl-owner">Desarrollo · Frontend</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot tl-dot-p1"></div>
+          <div class="tl-phase">Sprint actual — P1</div>
+          <div class="tl-title">Normalizar todos los <code>&lt;title&gt;</code> de las páginas</div>
+          <div class="tl-desc">Auditar el router y los componentes de página. Aplicar formato "Nombre | ActuaFast" de forma consistente. Verificar con Clarity tras el despliegue.</div>
+          <div class="tl-owner">Desarrollo + UX Writer</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot tl-dot-p2"></div>
+          <div class="tl-phase">Próximo sprint — P2</div>
+          <div class="tl-title">Unificar ruta canónica de listado de actas y mejorar URLs</div>
+          <div class="tl-desc">Definir <code>/dashboard/actas</code> como canónica, implementar redirección desde <code>/listar</code>. Refactorizar la ruta de creación a <code>/actas/nueva</code> y simplificar la ruta de edición.</div>
+          <div class="tl-owner">Desarrollo · Backend + Frontend</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot tl-dot-p2"></div>
+          <div class="tl-phase">Pre-lanzamiento — P2</div>
+          <div class="tl-title">Configurar Clarity en dominio de producción con filtros de IP</div>
+          <div class="tl-desc">Añadir script de Clarity al dominio de producción. Configurar filtro de IP del equipo para excluir tráfico interno. Verificar captura de sesiones reales tras lanzamiento.</div>
+          <div class="tl-owner">Desarrollo · DevOps</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot tl-dot-p3"></div>
+          <div class="tl-phase">Pre-lanzamiento — P3</div>
+          <div class="tl-title">Pruebas de compatibilidad cross-device y cross-browser</div>
+          <div class="tl-desc">QA manual en iOS/Safari, Android/Chrome mobile y Firefox. Documentar hallazgos responsive. Priorizar correcciones antes del lanzamiento a primeros usuarios.</div>
+          <div class="tl-owner">QA + UX</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot tl-dot-p3"></div>
+          <div class="tl-phase">Post-lanzamiento — P3</div>
+          <div class="tl-title">Revisión de métricas de engagement con usuarios reales</div>
+          <div class="tl-desc">A los 30 días de producción: revisar Active Time, Scroll Depth, Dead Clicks y nuevas páginas. Generar reporte de seguimiento con datos reales para comparar contra este baseline.</div>
+          <div class="tl-owner">Producto + UX</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <p><strong>Actuagency</strong> · Área de Producto de Actuaria Consultores</p>
+    <p style="margin-top:6px;">Reporte generado el <strong>8 de mayo de 2026</strong> · Herramienta: Microsoft Clarity · Periodo: Mayo 2025 – Mayo 2026</p>
+    <p style="margin-top:6px; font-size:11px; color: var(--text-3);">Actuaria Consultores · 35+ años · 6,000+ clientes · Ecuador</p>
+  </footer>
+
+</div>
+</body>
+</html>
